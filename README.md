@@ -31,7 +31,7 @@ Utilizei o `secpol.msc` para ativar a telemetria necessária:
 * **Objetivo:** Gerar o **Event ID 4625** (Falha de Logon), permitindo o rastreamento de tentativas de força bruta.
 
 > [!TIP]
-> **Evidência:** > ![Configuração de Auditoria](images/02_auditoria_config.png)
+> **Evidência:** > ![Configuração de Auditoria](images/01_auditoria_config.png)
 > *Legenda: Janela de Auditoria de Logon configurada para registrar eventos de falha.*
 
 ---
@@ -51,7 +51,7 @@ No servidor Splunk, realizei as seguintes preparações:
 * **Criação do Índice:** Criei um índice dedicado chamado `win_log` para segregar os dados do laboratório, facilitando a busca e otimizando a performance das consultas.
 
 > [!TIP]
-> **Evidência:** > ![Recebimento de Dados](images/03_splunk_indexing.png)
+> **Evidência:** > ![Recebimento de Dados](images/02_splunk_indexing.png)
 > *Legenda: Verificação dos primeiros logs chegando ao índice win_log via porta 9997.*
 
 ---
@@ -71,7 +71,7 @@ A ferramenta escolhida foi o **Hydra**, devido à sua eficiência em ataques de 
 hydra -l administrador -P /usr/share/wordlists/rockyou.txt rdp://10.0.2.5`
 
 > [!CAUTION]
-> **Evidência:** > ![Hydra Rodando](images/04_hydra_attack.png)
+> **Evidência:** > ![Hydra Rodando](images/03_hydra_attack.png)
 > *Legenda: Terminal do Kali Linux demonstrando as tentativas sequenciais de logon via Hydra.*
 
 ---
@@ -92,7 +92,7 @@ Para evitar a fadiga de alertas , implementei uma lógica de limiar e supressão
 3. **Tipo:** Alerta agendado via Cron (`* * * * *`) para máxima precisão na varredura.
 
 > [!IMPORTANT]
-> **Resultado Final:** > ![Alerta Disparado](images/05_alert_splunk.png)
+> **Resultado Final:** > ![Alerta Disparado](images/04_alert_splunk.png)
 > *Legenda: Painel de Triggered Alerts demonstrando a detecção automática do ataque de força bruta.*
 
 ---
